@@ -1,0 +1,102 @@
+{
+  "brand": "SAP ARC Workflows",
+  "serverName": "arc1-sap-workflows",
+  "readOnlyServerName": "arc1-sap-workflows-ro",
+  "metaNamespace": "sap.arc-workflows",
+  "workflowStateDir": "",
+  "devClient": "500",
+  "testClient": "600",
+  "qasClient": "800",
+  "systems": {
+    "DEV": {
+      "sid": "DEV",
+      "allowedOrigins": [
+        "https://sap-dev.example.invalid:50000"
+      ],
+      "clients": {
+        "500": "DEV development",
+        "600": "TEST business validation"
+      }
+    },
+    "QAS": {
+      "sid": "QAS",
+      "allowedOrigins": [
+        "https://sap-qas.example.invalid:50001"
+      ],
+      "clients": {
+        "800": "QAS quality validation"
+      }
+    }
+  },
+  "clientAliases": {
+    "--sys500": "500",
+    "--sys600": "600",
+    "--sys800": "800",
+    "--qas-readonly": "800",
+    "--test-readonly": "600",
+    "--dev-activate": "500"
+  },
+  "transport": {
+    "requestPattern": "^DEVK[0-9]{6}$",
+    "copyDescriptionPrefix": "副本: "
+  },
+  "copyReport": {
+    "program": "Z_COPY_REPORT",
+    "screen": "Z_COPY_REPORT/1000",
+    "requestField": "P_TRKORR",
+    "requestFieldLabels": [
+      "单个显示的请求号的输入字段",
+      "P_TRKORR",
+      "请求/任务",
+      "请求",
+      "传输请求"
+    ],
+    "excludedRequests": []
+  },
+  "testData": {
+    "enabled": true,
+    "client": "600",
+    "program": "Z_TEST_DATA",
+    "screen": "Z_TEST_DATA/1000",
+    "operation": "SAMPLE_CREATOR",
+    "receiptPrefix": "TDR1",
+    "table": "Z_SAMPLE_HEAD",
+    "draftTable": "Z_SAMPLE_HEAD_D",
+    "formCode": "FORM01",
+    "allowedStatus": "E0001",
+    "targetField": "CREATED_BY",
+    "keyField": "DB_KEY",
+    "docNumberField": "DOC_ID",
+    "timezone": "Asia/Shanghai"
+  },
+  "fioriTile": {
+    "enabled": false,
+    "semanticObject": "Z_SAMPLE_APP",
+    "action": "manage",
+    "title": "Sample Fiori Tile",
+    "component": "zsampleapp",
+    "url": "/sap/bc/ui5_ui5/sap/z_sample_app",
+    "technicalCatalog": "Z_TC_SAMPLE",
+    "businessCatalog": "Z_BC_SAMPLE",
+    "group": "Z_GROUP_SAMPLE",
+    "workbench": "DEVK900001",
+    "workbenchTask": "DEVK900002",
+    "customizing": "DEVK900003",
+    "customizingTask": "DEVK900004",
+    "businessConfig": "Z0000000000000000000000000000001",
+    "groupConfig": "Z0000000000000000000000000000002",
+    "technicalConfigs": [
+      "Z0000000000000000000000000000003",
+      "Z0000000000000000000000000000004"
+    ]
+  },
+  "tools": {
+    "readOnlyAllowlist": [
+      "SAPRead",
+      "SAPSearch",
+      "SAPNavigate",
+      "SAPQuery",
+      "SAPContext"
+    ]
+  }
+}

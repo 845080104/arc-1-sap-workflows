@@ -1,0 +1,26 @@
+{
+  "name": "arc-1-sap-workflows",
+  "version": "1.0.0",
+  "description": "Configurable multi-client MCP routing and SAP WebGUI/Fiori workflow wrapper around arc-1.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "main": "./sap-mcp.mjs",
+  "bin": {
+    "arc-1-sap-workflows": "./sap-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node ./sap-mcp.mjs",
+    "test": "node --test",
+    "check-config": "node ./launch.mjs --check-config"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "arc-1": "1.11.0",
+    "dotenv": "16.6.1",
+    "puppeteer-core": "25.18.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
